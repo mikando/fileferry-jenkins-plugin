@@ -175,7 +175,9 @@ public final class FileFerry implements ExtensionPoint {
         }
 
         @RequirePOST
-        default FormValidation doCheckFilePath(@QueryParameter String value) {
+        default FormValidation doCheckFilePath(@AncestorInPath Job<?, ?> job, @QueryParameter String value) {
+            if (job == null) return FormValidation.ok();
+            job.checkPermission(Item.CONFIGURE);
             try {
                 Workspace.relative(value, true);
                 return FormValidation.ok();
@@ -185,7 +187,9 @@ public final class FileFerry implements ExtensionPoint {
         }
 
         @RequirePOST
-        default FormValidation doCheckLogoUrl(@QueryParameter String value) {
+        default FormValidation doCheckLogoUrl(@AncestorInPath Job<?, ?> job, @QueryParameter String value) {
+            if (job == null) return FormValidation.ok();
+            job.checkPermission(Item.CONFIGURE);
             try {
                 Endpoints.logo(value);
                 return FormValidation.ok();

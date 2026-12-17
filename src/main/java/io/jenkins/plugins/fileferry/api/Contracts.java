@@ -10,7 +10,14 @@ public final class Contracts {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     record Reserve(
-            String fileName, long length, int daysToExpire, String password, String logoUri, String whiteLabelId) {
+            String fileName,
+            long length,
+            int daysToExpire,
+            // Outbound HTTP body only. Job configuration stores the Secret Text credential ID.
+            // lgtm[jenkins/plaintext-storage]
+            String password,
+            String logoUri,
+            String whiteLabelId) {
         @Override
         public String toString() {
             return "FileFerry reservation";
@@ -25,6 +32,8 @@ public final class Contracts {
     record Response(
             Boolean success,
             String objectId,
+            // Transient API response, never attached to a Run or saved as Jenkins configuration.
+            // lgtm[jenkins/plaintext-storage]
             String satelliteToken,
             String satelliteUriToUploadParts,
             String satelliteUriToCalculateHash,
@@ -41,7 +50,13 @@ public final class Contracts {
 
     public record Balance(long remainingStorageByteDays, long remainingBandwidthBytes) {}
 
-    public record Ticket(URI base, String objectId, String key) implements Serializable {
+    public record Ticket(
+            URI base,
+            String objectId,
+            // Per-upload token sent to the agent via FilePath.act, never stored in Pipeline or job state.
+            // lgtm[jenkins/plaintext-storage]
+            String key)
+            implements Serializable {
         @Override
         public String toString() {
             return "FileFerry upload ticket";
