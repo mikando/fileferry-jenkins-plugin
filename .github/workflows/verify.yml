@@ -1,0 +1,39 @@
+name: Verify FileFerry
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*', 'fileferry-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java: ['21', '25']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: mvn -B -ntp clean verify
+      - name: Check Jenkins dependency advisories
+        if: matrix.os == 'ubuntu-latest' && matrix.java == '21'
+        run: python3 scripts/check-dependencies.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.os == 'ubuntu-latest' && matrix.java == '21'
+        with:
+          name: fileferry-hpi
+          path: target/fileferry.hpi
+          if-no-files-found: error
+          retention-days: 14

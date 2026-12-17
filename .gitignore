@@ -1,0 +1,15 @@
+/target/
+/work/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+.env
+*.hpi
+*.jpi
+.flattened-pom.xml
+pom.xml.releaseBackup
+release.properties

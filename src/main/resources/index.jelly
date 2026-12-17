@@ -1,0 +1,2 @@
+<?jelly escape-by-default='true'?>
+<div>Share build artifacts with expiring FileFerry links. Save your FileFerry upload token from Settings as a Jenkins Secret text credential.</div>
