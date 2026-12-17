@@ -34,7 +34,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.IntConsumer;
 
 /** Stateless across remoting. Only an upload ticket travels with the agent upload task. */
-public class FileFerryClient implements Serializable {
+public final class FileFerryClient implements Serializable {
     private static final long serialVersionUID = 1L;
     private static final int PART = 4 * 1024 * 1024;
     private static final ObjectMapper JSON = JsonMapper.builder()
@@ -48,11 +48,6 @@ public class FileFerryClient implements Serializable {
                 .connectTimeout(Duration.ofSeconds(20))
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .build();
-    }
-
-    // Tests override only the transport destination after production URL validation.
-    URI address(URI endpoint) {
-        return endpoint;
     }
 
     public Balance credits(String token) throws Failure, InterruptedException {
@@ -135,7 +130,7 @@ public class FileFerryClient implements Serializable {
             throws Failure, InterruptedException {
         interrupted();
         try {
-            var builder = HttpRequest.newBuilder(address(endpoint))
+            var builder = HttpRequest.newBuilder(endpoint)
                     .timeout(Duration.ofSeconds(120))
                     .header("X-Api-Key", key)
                     .header("Accept", "application/json");

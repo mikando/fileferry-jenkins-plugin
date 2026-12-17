@@ -35,15 +35,7 @@ public final class FileFerry implements ExtensionPoint {
     private static final List<DomainRequirement> DOMAIN = URIRequirementBuilder.fromUri(
                     "https://gateway.ephemeral-files.appcache.net/")
             .build();
-    private final FileFerryClient client;
-
-    public FileFerry() {
-        this(new FileFerryClient());
-    }
-
-    FileFerry(FileFerryClient client) {
-        this.client = client;
-    }
+    private final FileFerryClient client = new FileFerryClient();
 
     static FileFerry service() {
         return ExtensionList.lookupSingleton(FileFerry.class);
