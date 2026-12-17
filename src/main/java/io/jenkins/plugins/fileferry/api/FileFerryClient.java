@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import hudson.ProxyConfiguration;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
@@ -32,6 +33,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.IntConsumer;
+import jenkins.util.JenkinsJVM;
 
 /** Stateless across remoting. Only an upload ticket travels with the agent upload task. */
 public final class FileFerryClient implements Serializable {
@@ -44,7 +46,9 @@ public final class FileFerryClient implements Serializable {
             .build();
 
     private static HttpClient http() {
-        return HttpClient.newBuilder()
+        // Remote agents use their own JVM proxy settings. Controller credentials stay on the controller.
+        var builder = JenkinsJVM.isJenkinsJVM() ? ProxyConfiguration.newHttpClientBuilder() : HttpClient.newBuilder();
+        return builder
                 .connectTimeout(Duration.ofSeconds(20))
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .build();

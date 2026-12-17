@@ -8,8 +8,8 @@ The plugin is free to install. FileFerry API usage may require prepaid storage a
 
 ## Quick start
 
-1. Use Jenkins 2.580.3 or newer with a supported Java runtime. This plugin targets Java 21. For Jenkinsfile builds install Pipeline, including Pipeline: Stage Step.
-2. Download [fileferry.hpi from the 1.0.0 release](https://github.com/mikando/fileferry-jenkins-plugin/releases/download/v1.0.0/fileferry.hpi) or [build it from source](CONTRIBUTING.md). Install Pipeline: Step API, Credentials, Plain Credentials and Jackson 2 API through the Jenkins plugin manager. Upload `fileferry.hpi` under **Manage Jenkins → Plugins → Advanced settings** and restart if prompted.
+1. [Set up FileFerry on your Jenkins controller](CONTRIBUTING.md#install-a-release).
+2. For Jenkinsfile builds, install Pipeline, including Pipeline: Stage Step.
 3. [Save your FileFerry upload token](#save-your-fileferry-upload-token). In a Pipeline job, select **Pipeline Syntax → Snippet Generator → fileFerryUpload** to generate a call.
 
 After your build produces `dist/application.zip`, add this stage inside a Declarative Pipeline with an agent.
@@ -134,7 +134,7 @@ Adapt agent labels, build tools, file paths and recipients to your job. The repo
 
 The controller reserves each file over HTTPS at `gateway.ephemeral-files.appcache.net`. The agent uses a separate upload ticket to send chunks of up to 4 MiB to the assigned host under `*.ephemeral-files.appcache.net`. It compares SHA-256 digests before finishing. Progress appears in the build log. The account key and download password stay off the agent. Allow outbound HTTPS from both machines and use trusted agents with secure Jenkins remoting.
 
-Connections time out after 20 seconds. API requests allow 120 seconds each. Quota and hash checks retry up to twice after transport failures or HTTP 429, 502, 503 or 504. Backoff starts at 0.5 seconds and doubles. If Retry-After requires more than 30 seconds, the step fails so the job can be scheduled later. The plugin never automatically replays a reservation, part upload or publication.
+Controller requests use the Jenkins proxy configuration. Remote agents use their own JVM proxy settings. Connections time out after 20 seconds. API requests allow 120 seconds each. Quota and hash checks retry up to twice after transport failures or HTTP 429, 502, 503 or 504. Backoff starts at 0.5 seconds and doubles. If Retry-After requires more than 30 seconds, the step fails so the job can be scheduled later. The plugin never automatically replays a reservation, part upload or publication.
 
 A failed operation fails the step. Earlier uploads in a batch can remain shared. Check **Shared files** before retrying, particularly after interruption, restart or agent loss. Transfers cannot resume and another run can consume additional credits.
 
