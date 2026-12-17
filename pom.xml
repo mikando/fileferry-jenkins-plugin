@@ -9,11 +9,11 @@
   </parent>
   <groupId>io.jenkins.plugins</groupId>
   <artifactId>fileferry</artifactId>
-  <version>1.0.0</version>
+  <version>${changelist}</version>
   <packaging>hpi</packaging>
   <name>FileFerry</name>
   <description>Upload build artifacts to FileFerry and generate shareable download links directly from Jenkins pipelines.</description>
-  <url>https://github.com/mikando/fileferry-jenkins-plugin</url>
+  <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
   <organization>
     <name>Tiny Smart Apps</name>
     <url>https://fileferry.tinysmartapps.com/</url>
@@ -24,24 +24,23 @@
       <url>https://opensource.org/license/mit</url>
     </license>
   </licenses>
-  <developers>
-    <developer>
-      <id>tinysmartapps</id>
-      <name>Tiny Smart Apps</name>
-      <url>https://github.com/mikando</url>
-    </developer>
-  </developers>
   <scm>
-    <connection>scm:git:https://github.com/mikando/fileferry-jenkins-plugin.git</connection>
-    <developerConnection>scm:git:git@github.com:mikando/fileferry-jenkins-plugin.git</developerConnection>
-    <tag>v1.0.0</tag>
-    <url>https://github.com/mikando/fileferry-jenkins-plugin</url>
+    <connection>scm:git:https://github.com/jenkinsci/${project.artifactId}-plugin.git</connection>
+    <developerConnection>scm:git:git@github.com:jenkinsci/${project.artifactId}-plugin.git</developerConnection>
+    <tag>${scmTag}</tag>
+    <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
   </scm>
   <issueManagement>
     <system>GitHub</system>
-    <url>https://github.com/mikando/fileferry-jenkins-plugin/issues</url>
+    <url>https://github.com/jenkinsci/${project.artifactId}-plugin/issues</url>
   </issueManagement>
   <properties>
+    <changelist>999999-SNAPSHOT</changelist>
+    <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
+    <banObsoleteDependencyOverrides.skip>false</banObsoleteDependencyOverrides.skip>
+    <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
+    <ban-deprecated-stapler.skip>false</ban-deprecated-stapler.skip>
+    <ban-commons-lang-2.skip>false</ban-commons-lang-2.skip>
     <maven-hpi-plugin.disabledTestInjection>true</maven-hpi-plugin.disabledTestInjection>
     <jenkins.baseline>2.580</jenkins.baseline>
     <jenkins.version>${jenkins.baseline}.3</jenkins.version>
